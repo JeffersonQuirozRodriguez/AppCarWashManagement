@@ -18,7 +18,7 @@ interface ClienteDAO {
     fun getAllClientes(): Flow<List<ClienteEntity>>
 
     @Query("SELECT * FROM clientes WHERE id = :id")
-    fun getClientesById(id: Int): Flow<ClienteEntity>
+    fun getClienteById(id: Int): Flow<ClienteEntity>
 
     @Transaction
     @Query("SELECT * FROM clientes WHERE id = :id")
@@ -29,5 +29,4 @@ interface ClienteDAO {
 
     @Delete
     suspend fun deleteCliente(cliente: ClienteEntity)
-
 }

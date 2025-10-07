@@ -56,6 +56,8 @@ dependencies {
     // --- ROOM (base de datos local) ---
     implementation("androidx.room:room-runtime:2.6.1")
     implementation("androidx.room:room-ktx:2.6.1")
+    implementation(libs.core.ktx)
+    implementation(libs.androidx.junit.ktx)
     kapt("androidx.room:room-compiler:2.6.1")
 
     // --- Firebase (Auth + Firestore) ---
@@ -67,4 +69,15 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
+
+// --- Test Unitarios e Instrumentados ---
+    testImplementation("junit:junit:4.13.2")
+    androidTestImplementation("androidx.test.ext:junit:1.3.0")
+    androidTestImplementation("androidx.test.espresso:espresso-core:3.7.0")
+
+// Librerías base para usar RunWith, ApplicationProvider, etc.
+    androidTestImplementation("androidx.test:core:1.7.0")
+    androidTestImplementation("androidx.test:runner:1.7.0")
+    androidTestImplementation("androidx.test:rules:1.7.0")
+    implementation(kotlin("test"))
 }

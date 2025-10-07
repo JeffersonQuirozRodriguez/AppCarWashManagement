@@ -16,7 +16,7 @@ interface EmpleadoDAO {
     suspend fun insertEmpleado(empleado: EmpleadoEntity)
 
     @Query("SELECt * FROM empleados")
-    suspend fun getAllEmpleados(): Flow<List<EmpleadoEntity>>
+    fun getAllEmpleados(): Flow<List<EmpleadoEntity>>
 
     @Update
     suspend fun updateEmpleado(empleado: EmpleadoEntity)
