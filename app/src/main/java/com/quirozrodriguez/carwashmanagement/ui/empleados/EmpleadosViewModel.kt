@@ -7,35 +7,34 @@ import com.quirozrodriguez.carwashmanagement.data.local.entities.EmpleadoEntity
 import com.quirozrodriguez.carwashmanagement.data.repository.EmpleadoRepository
 import kotlinx.coroutines.launch
 
-class EmpleadoViewModel(private val repository: EmpleadoRepository) : ViewModel() {
+class EmpleadosViewModel(private val repository: EmpleadoRepository) : ViewModel() {
 
     val empleados = repository.getAllEmpleados().asLiveData()
 
-    fun addEmpleado(empleado: EmpleadoEntity) = viewModelScope.launch {
-        repository.insertEmpleado(empleado)
+    fun addEmpleado(empleado: EmpleadoEntity) {
+        viewModelScope.launch { repository.insertEmpleado(empleado) }
     }
 
-    fun updateEmpleado(empleado: EmpleadoEntity) = viewModelScope.launch {
-        repository.updateEmpleado(empleado)
+    fun updateEmpleado(empleado: EmpleadoEntity) {
+        viewModelScope.launch { repository.updateEmpleado(empleado) }
     }
 
-    fun deleteEmpleado(empleado: EmpleadoEntity) = viewModelScope.launch {
-        repository.deleteEmpleado(empleado)
+    fun deleteEmpleado(empleado: EmpleadoEntity) {
+        viewModelScope.launch { repository.deleteEmpleado(empleado) }
     }
 
-    fun toggleActivo(empleado: EmpleadoEntity) = viewModelScope.launch {
-        val actualizado = empleado.copy(activo = !empleado.activo)
-        repository.updateEmpleado(actualizado)
+    fun syncEmpleados() {
+        viewModelScope.launch { repository.syncAllToFirebase() }
     }
 }
 
-class EmpleadoViewModelFactory(
+class EmpleadosViewModelFactory(
     private val repository: EmpleadoRepository
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
-        if (modelClass.isAssignableFrom(EmpleadoViewModel::class.java)) {
+        if (modelClass.isAssignableFrom(EmpleadosViewModel::class.java)) {
             @Suppress("UNCHECKED_CAST")
-            return EmpleadoViewModel(repository) as T
+            return EmpleadosViewModel(repository) as T
         }
         throw IllegalArgumentException("Unknown ViewModel class")
     }
