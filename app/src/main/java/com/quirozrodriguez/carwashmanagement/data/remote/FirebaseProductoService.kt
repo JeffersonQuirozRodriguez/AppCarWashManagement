@@ -9,14 +9,35 @@ class FirebaseProductoService(
 ) {
     private val productosRef = db.collection("productos")
 
-    suspend fun uploadProducto(producto: ProductoEntity){
-        val docRef = if (producto.id != 0) producto.id.toString() else productosRef.document().id
-        productosRef.document(docRef).set(producto).await()
+    // CREATE o UPDATE (usa el mismo método)
+    suspend fun uploadProducto(producto: ProductoEntity) {
+        try {
+            val docRef = if (producto.id != 0) producto.id.toString() else productosRef.document().id
+            productosRef.document(docRef).set(producto).await()
+        } catch (e: Exception) {
+            e.printStackTrace()
+            throw e
+        }
     }
 
+    // READ (todos los productos)
     suspend fun getAllProductos(): List<ProductoEntity> {
-        val snapshot = productosRef.get().await()
-        return snapshot.toObjects(ProductoEntity::class.java)
+        return try {
+            val snapshot = productosRef.get().await()
+            snapshot.toObjects(ProductoEntity::class.java)
+        } catch (e: Exception) {
+            e.printStackTrace()
+            emptyList()
+        }
     }
 
+    // DELETE
+    suspend fun deleteProducto(productoId: Int) {
+        try {
+            productosRef.document(productoId.toString()).delete().await()
+        } catch (e: Exception) {
+            e.printStackTrace()
+            throw e
+        }
+    }
 }

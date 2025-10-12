@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/inicioFragment">
+    <fragment
+        android:id="@+id/inicioFragment"
+        android:name="com.quirozrodriguez.carwashmanagement.ui.inicio.InicioFragment"
+        android:label="Inicio"
+        tools:layout="@layout/fragment_inicio" />
+
+    <fragment
+        android:id="@+id/citasFragment"
+        android:name="com.quirozrodriguez.carwashmanagement.ui.citas.CitasFragment"
+        android:label="Citas"
+        tools:layout="@layout/fragment_citas" />
+
+    <fragment
+        android:id="@+id/clientesFragment"
+        android:name="com.quirozrodriguez.carwashmanagement.ui.clientes.ClientesFragment"
+        android:label="Clientes"
+        tools:layout="@layout/fragment_clientes" />
+
+    <fragment
+        android:id="@+id/inventarioFragment"
+        android:name="com.quirozrodriguez.carwashmanagement.ui.inventario.InventarioFragment"
+        android:label="Inventario"
+        tools:layout="@layout/fragment_inventario" />
+
+    <fragment
+        android:id="@+id/empleadosFragment"
+        android:name="com.quirozrodriguez.carwashmanagement.ui.empleados.EmpleadosFragment"
+        android:label="Empleados"
+        tools:layout="@layout/fragment_empleados" />
+
+</navigation>

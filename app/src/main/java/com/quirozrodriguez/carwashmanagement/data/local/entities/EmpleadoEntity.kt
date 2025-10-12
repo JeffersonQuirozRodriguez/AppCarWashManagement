@@ -10,6 +10,6 @@ data class EmpleadoEntity (
     val nombre: String,
     val dni: String?,
     val telefono: String?,
-    val rol: String = "Lavador",  // o "Administrador"
+    val rol: String = "Lavador",
     val activo: Boolean = true
 )

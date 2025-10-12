@@ -6,6 +6,7 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Transaction
+import androidx.room.Update
 import com.quirozrodriguez.carwashmanagement.data.local.entities.ClienteEntity
 import kotlinx.coroutines.flow.Flow
 
@@ -13,6 +14,9 @@ import kotlinx.coroutines.flow.Flow
 interface ClienteDAO {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertCliente(cliente: ClienteEntity): Long
+
+    @Update
+    suspend fun updateCliente(cliente: ClienteEntity)  // ← Agregado
 
     @Query("SELECT * FROM clientes ORDER BY nombre ASC")
     fun getAllClientes(): Flow<List<ClienteEntity>>

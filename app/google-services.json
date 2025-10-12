@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "593083399313",
+    "project_id": "carwashmanagement-2025",
+    "storage_bucket": "carwashmanagement-2025.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:593083399313:android:5e692ac734a35410b11330",
+        "android_client_info": {
+          "package_name": "com.quirozrodriguez.carwashmanagement"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAgY9H9DJPh2dSGP0UqJYfXSN-Uj3n4Z48"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -9,13 +9,35 @@ class FirebaseClienteService(
 ) {
     private val clientesRef = db.collection("clientes")
 
+    // CREATE / UPDATE
     suspend fun uploadCliente(cliente: ClienteEntity) {
-        val docRef = if (cliente.id != 0) cliente.id.toString() else clientesRef.document().id
-        clientesRef.document(docRef).set(cliente).await()
+        try {
+            val docRef = if (cliente.id != 0) cliente.id.toString() else clientesRef.document().id
+            clientesRef.document(docRef).set(cliente).await()
+        } catch (e: Exception) {
+            e.printStackTrace()
+            throw e
+        }
     }
 
+    // READ
     suspend fun getAllClientes(): List<ClienteEntity> {
-        val snapshot = clientesRef.get().await()
-        return snapshot.toObjects(ClienteEntity::class.java)
+        return try {
+            val snapshot = clientesRef.get().await()
+            snapshot.toObjects(ClienteEntity::class.java)
+        } catch (e: Exception) {
+            e.printStackTrace()
+            emptyList()
+        }
+    }
+
+    // DELETE
+    suspend fun deleteCliente(id: Int) {
+        try {
+            clientesRef.document(id.toString()).delete().await()
+        } catch (e: Exception) {
+            e.printStackTrace()
+            throw e
+        }
     }
 }
