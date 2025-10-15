@@ -11,6 +11,7 @@ import com.quirozrodriguez.carwashmanagement.data.local.entities.EmpleadoEntity
 import com.quirozrodriguez.carwashmanagement.databinding.BottomsheetNewEmpleadoBinding
 
 class NewEmpleadoBottomSheet(
+    private val empleadoExistente: EmpleadoEntity? = null,
     private val onEmpleadoGuardado: (EmpleadoEntity) -> Unit
 ) : BottomSheetDialogFragment() {
 
@@ -32,8 +33,22 @@ class NewEmpleadoBottomSheet(
         binding.spinnerRol.adapter =
             ArrayAdapter(requireContext(), android.R.layout.simple_spinner_dropdown_item, roles)
 
+        // 🟢 Si hay un empleado existente, cambiamos el título y rellenamos los campos
+        if (empleadoExistente != null) {
+            binding.tvTituloBottomSheet.text = "Actualizar Empleado"
+            binding.btnGuardarEmpleado.text = "Actualizar"
+
+            binding.etNombreEmpleado.setText(empleadoExistente.nombre)
+            binding.etDniEmpleado.setText(empleadoExistente.dni)
+            binding.etTelefonoEmpleado.setText(empleadoExistente.telefono)
+
+            val rolIndex = roles.indexOf(empleadoExistente.rol)
+            if (rolIndex != -1) binding.spinnerRol.setSelection(rolIndex)
+        }
+
+        // Guardar / Actualizar empleado
         binding.btnGuardarEmpleado.setOnClickListener {
-            val nombre = binding.etNombreEmpleado.text.toString()
+            val nombre = binding.etNombreEmpleado.text.toString().trim()
             val dni = binding.etDniEmpleado.text.toString().ifEmpty { null }
             val telefono = binding.etTelefonoEmpleado.text.toString().ifEmpty { null }
             val rol = binding.spinnerRol.selectedItem.toString()
@@ -43,15 +58,16 @@ class NewEmpleadoBottomSheet(
                 return@setOnClickListener
             }
 
-            val nuevoEmpleado = EmpleadoEntity(
+            val empleadoFinal = EmpleadoEntity(
+                id = empleadoExistente?.id ?: 0,
                 nombre = nombre,
                 dni = dni,
                 telefono = telefono,
                 rol = rol,
-                activo = true
+                activo = empleadoExistente?.activo ?: true
             )
 
-            onEmpleadoGuardado(nuevoEmpleado)
+            onEmpleadoGuardado(empleadoFinal)
             dismiss()
         }
     }
