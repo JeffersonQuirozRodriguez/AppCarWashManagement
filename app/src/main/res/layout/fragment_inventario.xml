@@ -32,6 +32,23 @@
                 android:paddingEnd="12dp" />
         </com.google.android.material.card.MaterialCardView>
 
+        <!-- 🧩 Filtro de unidad -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilFiltroUnidad"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Filtrar por unidad"
+            android:layout_marginBottom="12dp">
+
+            <AutoCompleteTextView
+                android:id="@+id/autoFiltroUnidad"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="none"
+                android:focusable="false" />
+        </com.google.android.material.textfield.TextInputLayout>
+
         <!-- 🧾 Lista de productos -->
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/recyclerInventario"

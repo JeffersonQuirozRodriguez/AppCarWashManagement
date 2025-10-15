@@ -19,7 +19,6 @@
             android:layout_height="wrap_content"
             android:hint="Nombre del producto"
             app:startIconDrawable="@drawable/ic_product_carwash"
-            app:boxStrokeColor="@color/teal_700"
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_marginBottom="8dp">
 
@@ -36,7 +35,6 @@
             android:layout_height="wrap_content"
             android:hint="Cantidad"
             app:startIconDrawable="@drawable/ic_inventory"
-            app:boxStrokeColor="@color/teal_700"
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_marginBottom="8dp">
 
@@ -44,25 +42,26 @@
                 android:id="@+id/etCantidad"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-
                 android:inputType="numberDecimal" />
         </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- ⚖️ Unidad -->
+        <!-- ⚖️ Unidad desplegable -->
         <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilUnidad"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Unidad (L, unid., etc.)"
+            android:hint="Unidad"
             app:startIconDrawable="@drawable/ic_unidad"
-            app:boxStrokeColor="@color/teal_700"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
             android:layout_marginBottom="8dp">
 
-            <com.google.android.material.textfield.TextInputEditText
+            <AutoCompleteTextView
                 android:id="@+id/etUnidad"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:inputType="textCapCharacters" />
+                android:inputType="none"
+                android:focusable="false"
+                android:hint="Selecciona unidad" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <!-- 🚨 Stock mínimo -->
@@ -71,7 +70,6 @@
             android:layout_height="wrap_content"
             android:hint="Stock mínimo"
             app:startIconDrawable="@drawable/ic_warning"
-            app:boxStrokeColor="@color/teal_700"
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
 
             <com.google.android.material.textfield.TextInputEditText
@@ -83,3 +81,4 @@
 
     </LinearLayout>
 </ScrollView>
+
