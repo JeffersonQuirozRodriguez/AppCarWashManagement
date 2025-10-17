@@ -13,11 +13,7 @@
         android:title="Clientes"
         android:icon="@drawable/ic_people" />
     <item
-        android:id="@+id/inventarioFragment"
-        android:title="Inventario"
-        android:icon="@drawable/ic_box" />
-    <item
-        android:id="@+id/empleadosFragment"
-        android:title="Empleados"
-        android:icon="@drawable/ic_user" />
+        android:id="@+id/administracionFragment"
+        android:title="Administración"
+        android:icon="@drawable/ic_settings" />
 </menu>

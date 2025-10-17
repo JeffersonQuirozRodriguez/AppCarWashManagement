@@ -6,4 +6,8 @@
 
     <string name="prompt_tipo_vehiculo">Tipo de vehículo</string>
     <string name="prompt_tipo_servicio">Tipo de servicio</string>
+
+    <string name="unknown_client">Cliente desconocido</string>
+    <string name="tipo_desconocido">Desconocido</string>
+    <string name="sin_servicio">Servicio</string>
 </resources>

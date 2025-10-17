@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- Carro base -->
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M18.92,6.01C18.72,5.42 18.15,5 17.5,5h-11c-0.65,0 -1.22,0.42 -1.42,1.01L3,12v8c0,0.55 0.45,1 1,1h1c0.55,0 1,-0.45 1,-1v-1h12v1c0,0.55 0.45,1 1,1h1c0.55,0 1,-0.45 1,-1v-8L18.92,6.01zM6.85,7h10.29l1.04,3H5.81L6.85,7zM19,17H5v-5h14V17z" />
+
+    <!-- Llantas -->
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M7.5,14A1.5,1.5 0 1,0 7.5,17A1.5,1.5 0 1,0 7.5,14Z" />
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M16.5,14A1.5,1.5 0 1,0 16.5,17A1.5,1.5 0 1,0 16.5,14Z" />
+
+    <!-- Espuma superior -->
+    <path
+        android:fillColor="#FF000000"
+        android:fillAlpha="0.8"
+        android:pathData="M7,4a1,1 0 0,0 -1,1c0,0.55 0.45,1 1,1h0.5A1.5,1.5 0 0,1 9,7.5h6A1.5,1.5 0 0,1 16.5,6H17c0.55,0 1,-0.45 1,-1a1,1 0 0,0 -1,-1c-0.55,0 -1,0.45 -1,1h-8c0,-0.55 -0.45,-1 -1,-1z" />
+
+    <!-- Burbujas flotantes -->
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M5,3a1,1 0 1,0 0,2a1,1 0 1,0 0,-2zM19,3a1,1 0 1,0 0,2a1,1 0 1,0 0,-2zM12,2a1,1 0 1,0 0,2a1,1 0 1,0 0,-2z" />
+</vector>

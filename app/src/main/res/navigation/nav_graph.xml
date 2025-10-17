@@ -22,10 +22,36 @@
         android:label="Clientes"
         tools:layout="@layout/fragment_clientes" />
 
+    <!-- ⚙️ Administración principal -->
+    <fragment
+        android:id="@+id/administracionFragment"
+        android:name="com.quirozrodriguez.carwashmanagement.ui.administracion.AdministracionFragment"
+        android:label="Administración"
+        tools:layout="@layout/fragment_administracion">
+
+        <!-- Subrutas internas -->
+        <action
+            android:id="@+id/action_to_serviciosFragment"
+            app:destination="@id/serviciosFragment" />
+        <action
+            android:id="@+id/action_to_inventarioFragment"
+            app:destination="@id/inventarioFragment" />
+        <action
+            android:id="@+id/action_to_empleadosFragment"
+            app:destination="@id/empleadosFragment" />
+    </fragment>
+
+    <!-- Subfragments -->
+    <fragment
+        android:id="@+id/serviciosFragment"
+        android:name="com.quirozrodriguez.carwashmanagement.ui.servicios.ServiciosFragment"
+        android:label="Servicios"
+        tools:layout="@layout/fragment_servicios" />
+
     <fragment
         android:id="@+id/inventarioFragment"
         android:name="com.quirozrodriguez.carwashmanagement.ui.inventario.InventarioFragment"
-        android:label="Inventario"
+        android:label="Productos"
         tools:layout="@layout/fragment_inventario" />
 
     <fragment
@@ -33,5 +59,4 @@
         android:name="com.quirozrodriguez.carwashmanagement.ui.empleados.EmpleadosFragment"
         android:label="Empleados"
         tools:layout="@layout/fragment_empleados" />
-
 </navigation>

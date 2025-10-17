@@ -2,6 +2,8 @@ package com.quirozrodriguez.carwashmanagement.data.repository
 
 import com.quirozrodriguez.carwashmanagement.data.local.dao.CitaDAO
 import com.quirozrodriguez.carwashmanagement.data.local.entities.CitaConCliente
+import com.quirozrodriguez.carwashmanagement.data.local.entities.CitaConDetalles
+import com.quirozrodriguez.carwashmanagement.data.local.entities.CitaConVehiculoYCliente
 import com.quirozrodriguez.carwashmanagement.data.local.entities.CitaEntity
 import com.quirozrodriguez.carwashmanagement.data.remote.FirebaseCitaService
 import kotlinx.coroutines.Dispatchers
@@ -11,12 +13,24 @@ class CitaRepository(
     private val citaDao: CitaDAO,
     private val firebaseService: FirebaseCitaService
 ) {
+    // 🔹 Consultas básicas
     fun getAllCitas(): Flow<List<CitaEntity>> = citaDao.getAllCitas()
 
     fun getWalkIns(): Flow<List<CitaEntity>> = citaDao.getWalkInCitas()
 
     fun getAgendadas(): Flow<List<CitaEntity>> = citaDao.getAgendadas()
 
+    fun getAllCitasConClientes(): Flow<List<CitaConCliente>> = citaDao.getAllCitasConClientes()
+
+    // 🔹 Consultas adicionales del DAO
+    fun getCitasByCliente(clienteId: Int): Flow<List<CitaEntity>> =
+        citaDao.getCitasByCliente(clienteId)
+
+    fun getAllCitasConVehiculoYCliente(): Flow<List<CitaConVehiculoYCliente>> =
+        citaDao.getAllCitasConVehiculoYCliente()
+
+    fun getAllCitasConDetalles(): Flow<List<CitaConDetalles>> =
+        citaDao.obtenerCitasConDetalles()
     // CREATE
     suspend fun addCita(cita: CitaEntity) {
         withContext(Dispatchers.IO) {
@@ -25,7 +39,7 @@ class CitaRepository(
             syncCitaToFirebase(nuevaCita)
         }
     }
-    fun getAllCitasConClientes(): Flow<List<CitaConCliente>> = citaDao.getAllCitasConClientes()
+
 
     // UPDATE
     suspend fun updateCita(cita: CitaEntity) {

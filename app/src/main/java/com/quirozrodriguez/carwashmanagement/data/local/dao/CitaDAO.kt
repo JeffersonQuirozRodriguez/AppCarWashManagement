@@ -9,6 +9,8 @@ import androidx.room.Query
 import androidx.room.Transaction
 import androidx.room.Update
 import com.quirozrodriguez.carwashmanagement.data.local.entities.CitaConCliente
+import com.quirozrodriguez.carwashmanagement.data.local.entities.CitaConDetalles
+import com.quirozrodriguez.carwashmanagement.data.local.entities.CitaConVehiculoYCliente
 import com.quirozrodriguez.carwashmanagement.data.local.entities.CitaEntity
 import com.quirozrodriguez.carwashmanagement.data.local.entities.ClienteEntity
 import kotlinx.coroutines.flow.Flow
@@ -35,6 +37,12 @@ interface CitaDAO {
     @Update
     suspend fun updateCita(cita: CitaEntity)
 
+    @Transaction
+    @Query("SELECT * FROM citas")
+    fun obtenerCitasConDetalles(): Flow<List<CitaConDetalles>>
+    @Transaction
+    @Query("SELECT * FROM citas")
+    fun getAllCitasConVehiculoYCliente(): Flow<List<CitaConVehiculoYCliente>>
 
     @Delete
     suspend fun deleteCita(cita: CitaEntity)

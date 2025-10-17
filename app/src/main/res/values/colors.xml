@@ -3,4 +3,19 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="teal_700">#018786</color>
+
+    <!-- Grises (para fondos, texto secundario, bordes) -->
+    <color name="gray_light">#F4F4F4</color>
+    <color name="gray_medium">#BDBDBD</color>
+    <color name="gray_dark">#424242</color>
+
+    <!-- Verdes (para estados exitosos o confirmaciones) -->
+    <color name="green_light">#A5D6A7</color>
+    <color name="green_medium">#4CAF50</color>
+    <color name="green_dark">#2E7D32</color>
+
+    <!-- Rojos (para alertas, errores o advertencias) -->
+    <color name="red_light">#EF9A9A</color>
+    <color name="red_medium">#F44336</color>
+    <color name="red_dark">#C62828</color>
 </resources>

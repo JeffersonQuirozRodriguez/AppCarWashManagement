@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="24dp"
+    android:background="#F4F7FB"> <!-- Fondo suave -->
+
+        <!-- Título -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Administración"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="#1E88E5"
+            android:layout_marginBottom="32dp" />
+
+        <!-- Botón Servicios -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnServicios"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Servicios"
+            android:textAllCaps="false"
+            android:textSize="18sp"
+            android:textColor="@android:color/white"
+            android:drawableStart="@drawable/ic_cleaning"
+            android:drawablePadding="12dp"
+            android:padding="16dp"
+            android:layout_marginBottom="16dp"
+            app:cornerRadius="18dp"
+            app:iconTint="@android:color/white"
+            app:backgroundTint="#2196F3" />
+
+        <!-- Botón Productos -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnProductos"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Productos"
+            android:textAllCaps="false"
+            android:textSize="18sp"
+            android:textColor="@android:color/white"
+            android:drawableStart="@drawable/ic_box"
+            android:drawablePadding="12dp"
+            android:padding="16dp"
+            android:layout_marginBottom="16dp"
+            app:cornerRadius="18dp"
+            app:iconTint="@android:color/white"
+            app:backgroundTint="#1976D2" />
+
+        <!-- Botón Empleados -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnEmpleados"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Empleados"
+            android:textAllCaps="false"
+            android:textSize="18sp"
+            android:textColor="@android:color/white"
+            android:drawableStart="@drawable/ic_user"
+            android:drawablePadding="12dp"
+            android:padding="16dp"
+            app:cornerRadius="18dp"
+            app:iconTint="@android:color/white"
+            app:backgroundTint="#1565C0" />
+
+</LinearLayout>
