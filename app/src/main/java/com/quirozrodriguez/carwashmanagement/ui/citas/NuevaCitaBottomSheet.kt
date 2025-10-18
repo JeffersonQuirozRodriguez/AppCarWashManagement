@@ -2,11 +2,14 @@ package com.quirozrodriguez.carwashmanagement.ui.citas
 
 import android.app.DatePickerDialog
 import android.app.TimePickerDialog
+import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ArrayAdapter
+import android.widget.FrameLayout
 import android.widget.Toast
 import androidx.core.widget.doOnTextChanged
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
@@ -16,6 +19,8 @@ import com.quirozrodriguez.carwashmanagement.databinding.BottomsheetNewCitaBindi
 import java.text.SimpleDateFormat
 import java.util.*
 import androidx.lifecycle.lifecycleScope
+import com.google.android.material.bottomsheet.BottomSheetBehavior
+import com.google.android.material.bottomsheet.BottomSheetDialog
 import kotlinx.coroutines.launch
 
 class NuevaCitaBottomSheet(
@@ -47,6 +52,26 @@ class NuevaCitaBottomSheet(
         _binding = BottomsheetNewCitaBinding.inflate(inflater, container, false)
         return binding.root
     }
+
+    override fun onStart() {
+        super.onStart()
+        val bottomSheet = dialog?.findViewById<View>(com.google.android.material.R.id.design_bottom_sheet)
+        bottomSheet?.let {
+            val behavior = BottomSheetBehavior.from(it)
+            behavior.state = BottomSheetBehavior.STATE_EXPANDED
+            behavior.skipCollapsed = true
+            behavior.isFitToContents = true
+
+            // 🔹 Aquí limitamos la altura del BottomSheet
+            val displayMetrics = resources.displayMetrics
+            val screenHeight = displayMetrics.heightPixels
+            val desiredHeight = (screenHeight * 0.85).toInt() // 85% de la pantalla o ajusta como quieras
+
+            it.layoutParams.height = desiredHeight
+            it.requestLayout()
+        }
+    }
+
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -203,7 +228,12 @@ class NuevaCitaBottomSheet(
 
     private fun setupListeners() {
         binding.btnNuevoCliente.setOnClickListener {
-            Toast.makeText(requireContext(), "Abrir mini diálogo de nuevo cliente", Toast.LENGTH_SHORT).show()
+            val dialog = DialogNuevoCliente(viewModel) { nuevoCliente ->
+                selectedCliente = nuevoCliente
+                binding.autoCliente.setText(nuevoCliente.nombre ?: "", false)
+                Toast.makeText(requireContext(), "Cliente ${nuevoCliente.nombre} seleccionado", Toast.LENGTH_SHORT).show()
+            }
+            dialog.show(parentFragmentManager, "DialogNuevoCliente")
         }
 
         binding.btnGuardarCita.setOnClickListener {

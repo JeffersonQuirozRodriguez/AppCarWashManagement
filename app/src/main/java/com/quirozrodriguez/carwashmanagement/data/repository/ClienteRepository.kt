@@ -17,10 +17,11 @@ class ClienteRepository(
 
 
     // CREATE
-    suspend fun addCliente(cliente: ClienteEntity) {
-        withContext(Dispatchers.IO) {
-            clienteDao.insertCliente(cliente)
-            syncClienteToFirebase(cliente)
+    suspend fun addCliente(cliente: ClienteEntity): Long {
+        return withContext(Dispatchers.IO) {
+            val id = clienteDao.insertCliente(cliente)
+            syncClienteToFirebase(cliente.copy(id = id.toInt()))
+            id
         }
     }
 

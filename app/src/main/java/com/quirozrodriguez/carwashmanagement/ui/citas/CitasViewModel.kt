@@ -115,6 +115,9 @@ class CitasViewModel(
     fun addVehiculo(vehiculo: VehiculoEntity) = viewModelScope.launch {
         vehiculoRepository.addVehiculo(vehiculo)
     }
+    suspend fun addCliente(cliente: ClienteEntity): Long {
+        return clienteRepository.addCliente(cliente)
+    }
 
     // -------------------------------------------------------
     // Filtros desde el fragment

@@ -2,242 +2,245 @@
 <androidx.coordinatorlayout.widget.CoordinatorLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/coordinator_root"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true">
 
-    <!-- Este NestedScrollView será el bottom sheet (comportamiento asignado) -->
-    <androidx.core.widget.NestedScrollView
-        android:id="@+id/bottom_sheet"
+    <FrameLayout
+        android:id="@+id/design_bottom_sheet"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:clipToPadding="false"
-        android:padding="16dp"
-        app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior"
-        android:fillViewport="true">
+        android:layout_height="match_parent"
+        android:layout_gravity="bottom"
+        app:behavior_fitToContents="false"
+        app:behavior_expandedOffset="0dp">
 
-        <com.google.android.material.card.MaterialCardView
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/bottom_sheet_scroll"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            app:cardCornerRadius="16dp"
-            app:cardUseCompatPadding="true"
-            android:layout_marginBottom="16dp">
-
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_bottom_sheet"
+            android:fillViewport="true">
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:orientation="vertical"
-                android:padding="12dp">
+                android:paddingStart="20dp"
+                android:paddingTop="12dp"
+                android:paddingEnd="20dp"
+                android:paddingBottom="20dp">
 
-                <!-- 🧾 Título -->
+                <!-- HANDLE (la barrita superior) -->
+                <View
+                    android:layout_width="36dp"
+                    android:layout_height="4dp"
+                    android:layout_gravity="center"
+                    android:layout_marginBottom="12dp"
+                    android:background="@drawable/bg_handle" />
+
+                <!-- Título -->
                 <TextView
                     android:id="@+id/tvTituloNuevaCita"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Nueva Cita"
-                    android:textSize="20sp"
-                    android:textStyle="bold"
+                    android:layout_marginBottom="12dp"
                     android:gravity="center"
-                    android:layout_marginBottom="12dp"/>
+                    android:text="Nueva cita"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
 
+                <!-- Cliente (dropdown) -->
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/tilCliente"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="Seleccionar cliente existente">
+                    android:hint="Seleccionar cliente (opcional)">
 
                     <AutoCompleteTextView
                         android:id="@+id/autoCliente"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:focusable="false"
-                        android:hint="Buscar cliente por nombre"/>
+                        android:hint="-" />
                 </com.google.android.material.textfield.TextInputLayout>
 
+                <!-- Botón nuevo cliente -->
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnNuevoCliente"
                     style="@style/Widget.MaterialComponents.Button.TextButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="➕ Nuevo cliente"
                     android:layout_gravity="end"
                     android:layout_marginTop="8dp"
-                    android:layout_marginBottom="12dp"/>
+                    android:layout_marginBottom="12dp"
+                    android:text="➕ Nuevo cliente" />
 
+                <!-- Vehículo (dropdown) -->
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/tilVehiculo"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="Seleccionar vehículo">
+                    android:hint="Seleccionar vehículo (opcional)">
 
                     <AutoCompleteTextView
                         android:id="@+id/autoVehiculo"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:focusable="false"
-                        android:hint="Placa o tipo de vehículo"/>
+                        android:hint="-" />
                 </com.google.android.material.textfield.TextInputLayout>
 
-                <!-- 🚘 Placa (solo si es WalkIn o placa manual) -->
+                <!-- Placa manual (Walk-In) -->
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/tilPlacaManual"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="Placa del vehículo (Walk-In o manual)"
-                    android:layout_marginTop="8dp">
+                    android:layout_marginTop="8dp"
+                    android:hint="Placa (Walk-In o manual)">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/etPlacaManual"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"/>
+                        android:layout_height="wrap_content" />
                 </com.google.android.material.textfield.TextInputLayout>
 
-                <!-- NUEVO: Tipo de vehículo (dropdown fijo) -->
+                <!-- Tipo de vehículo (dropdown fijo) -->
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/tilTipoVehiculo"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="Tipo de vehículo (Walk-In/Manual)"
-                    android:layout_marginTop="8dp">
+                    android:layout_marginTop="8dp"
+                    android:hint="Tipo de vehículo">
 
                     <AutoCompleteTextView
                         android:id="@+id/autoTipoVehiculo"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:focusable="false"
-                        android:hint="Auto / Camioneta / Moto ..."/>
+                        android:hint="-" />
                 </com.google.android.material.textfield.TextInputLayout>
 
+                <!-- Servicio -->
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/tilServicio"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="Seleccionar servicio"
-                    android:layout_marginTop="8dp">
+                    android:layout_marginTop="8dp"
+                    android:hint="Seleccionar servicio">
 
                     <AutoCompleteTextView
                         android:id="@+id/autoServicio"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:focusable="false"/>
+                        android:layout_height="wrap_content" />
                 </com.google.android.material.textfield.TextInputLayout>
 
+                <!-- Precio autollenado (no editable) -->
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/tilPrecio"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="Precio aplicado"
-                    android:layout_marginTop="8dp">
+                    android:layout_marginTop="8dp"
+                    android:hint="Precio aplicado">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/etPrecio"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:enabled="false"
-                        android:inputType="numberDecimal"/>
+                        android:inputType="numberDecimal" />
                 </com.google.android.material.textfield.TextInputLayout>
 
-
-                <!-- 📅 Fecha -->
+                <!-- Fecha -->
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/tilFecha"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="Seleccionar fecha"
-                    android:layout_marginTop="8dp">
+                    android:layout_marginTop="8dp"
+                    android:hint="Seleccionar fecha">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/etFecha"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:focusable="false"
-                        android:inputType="none"/>
+                        android:focusable="false" />
                 </com.google.android.material.textfield.TextInputLayout>
 
-                <!-- ⏰ Hora -->
+                <!-- Hora -->
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/tilHora"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="Seleccionar hora"
-                    android:layout_marginTop="8dp">
+                    android:layout_marginTop="8dp"
+                    android:hint="Seleccionar hora">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/etHora"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:focusable="false"
-                        android:inputType="none"/>
+                        android:focusable="false" />
                 </com.google.android.material.textfield.TextInputLayout>
 
-                <!-- 👨‍🔧 Empleado -->
+                <!-- Empleado -->
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/tilEmpleado"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="Empleado asignado"
-                    android:layout_marginTop="8dp">
+                    android:layout_marginTop="8dp"
+                    android:hint="Empleado asignado">
 
                     <AutoCompleteTextView
                         android:id="@+id/autoEmpleado"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:focusable="false"/>
+                        android:layout_height="wrap_content" />
                 </com.google.android.material.textfield.TextInputLayout>
 
-                <!-- 📝 Observaciones -->
+                <!-- Observaciones -->
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/tilObservaciones"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="Observaciones (opcional)"
-                    android:layout_marginTop="8dp">
+                    android:layout_marginTop="8dp"
+                    android:hint="Observaciones (opcional)">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/etObservaciones"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:minLines="2"
-                        android:gravity="top"/>
+                        android:gravity="top"
+                        android:minLines="2" />
                 </com.google.android.material.textfield.TextInputLayout>
 
-                <!-- 🔘 Estado -->
+                <!-- Estado (dropdown pequeño) -->
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/tilEstado"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="Estado de la cita"
-                    android:layout_marginTop="8dp">
+                    android:layout_marginTop="8dp"
+                    android:hint="Estado">
 
                     <AutoCompleteTextView
                         android:id="@+id/autoEstado"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:focusable="false"
-                        android:text="Pendiente"/>
+                        android:text="Pendiente" />
                 </com.google.android.material.textfield.TextInputLayout>
-
-                <!-- 🟢 Botón Guardar -->
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnGuardarCita"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Guardar cita"
                     android:layout_marginTop="16dp"
-                    style="@style/Widget.MaterialComponents.Button"/>
+                    android:text="Guardar cita" />
 
             </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-    </androidx.core.widget.NestedScrollView>
+        </androidx.core.widget.NestedScrollView>
+    </FrameLayout>
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
