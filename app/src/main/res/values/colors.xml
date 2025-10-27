@@ -13,6 +13,8 @@
     <color name="green_light">#A5D6A7</color>
     <color name="green_medium">#4CAF50</color>
     <color name="green_dark">#2E7D32</color>
+    <color name="teal_50">#E0F2F1</color>
+    <color name="teal_100">#B2DFDB</color>
 
     <!-- Rojos (para alertas, errores o advertencias) -->
     <color name="red_light">#EF9A9A</color>

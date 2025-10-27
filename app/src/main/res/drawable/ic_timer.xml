@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24"
+    android:tint="?attr/colorControlNormal">
+
+    <!-- Círculo del reloj -->
+    <path
+        android:fillColor="@android:color/black"
+        android:pathData="M12,4a8,8 0 1,0 0,16a8,8 0 1,0 0,-16zM12,2a10,10 0 1,1 0,20a10,10 0 1,1 0,-20z"/>
+
+    <!-- Aguja de las horas -->
+    <path
+        android:fillColor="@android:color/black"
+        android:pathData="M12,7v5l3,2"/>
+
+    <!-- Botón superior (como los relojes de cronómetro) -->
+    <path
+        android:fillColor="@android:color/black"
+        android:pathData="M10,1h4v2h-4z"/>
+</vector>

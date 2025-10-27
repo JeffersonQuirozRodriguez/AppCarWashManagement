@@ -27,7 +27,7 @@ class CitasFragment : Fragment() {
     private val binding get() = _binding!!
 
     private lateinit var adapter: CitasAdapter
-    private val viewModel: CitasViewModel by viewModels {
+    val viewModel: CitasViewModel by viewModels {
         val appContainer = (requireActivity().application as com.quirozrodriguez.carwashmanagement.CarwashApp).appContainer
         CitasViewModelFactory(
             appContainer.citaRepository,

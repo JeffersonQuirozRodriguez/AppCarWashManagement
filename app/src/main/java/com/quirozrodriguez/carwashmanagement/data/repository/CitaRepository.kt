@@ -70,6 +70,16 @@ class CitaRepository(
         }
     }
 
+    // 📊 Funciones estadísticas
+    fun getTotalCitas(): Flow<Int> = citaDao.getTotalCitas()
+
+    fun getCitasHoy(hoy: String): Flow<Int> = citaDao.getCitasHoy(hoy)
+
+    fun getTotalCompletadas(): Flow<Int> = citaDao.getTotalCompletadas()
+
+    fun getTotalPendientes(): Flow<Int> = citaDao.getTotalPendientes()
+
+    fun getTotalIngresos(): Flow<Double?> = citaDao.getTotalIngresos()
     // Descarga todas las citas desde Firebase y las guarda localmente
     suspend fun syncAllToFirebase() {
         withContext(Dispatchers.IO) {

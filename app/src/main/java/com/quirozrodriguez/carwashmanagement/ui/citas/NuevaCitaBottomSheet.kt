@@ -5,6 +5,7 @@ import android.app.TimePickerDialog
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -94,7 +95,7 @@ class NuevaCitaBottomSheet(
     }
 
     private fun setupDropdowns() {
-        // 👤 Clientes
+        // 👤 CLIENTES
         viewModel.getAllClientes().observe(viewLifecycleOwner) { clientes ->
             val nombres = clientes.map { it.nombre.orEmpty() }
             val adapter = ArrayAdapter(requireContext(), R.layout.list_item_dropdown, nombres)
@@ -103,32 +104,89 @@ class NuevaCitaBottomSheet(
             binding.autoCliente.setOnItemClickListener { _, _, position, _ ->
                 selectedCliente = clientes[position]
 
-                // Si se elige cliente, limpiamos placa manual / tipo manual (evitamos conflicto)
+                // Limpiamos campos previos
                 binding.etPlacaManual.setText("")
-                selectedTipoVehiculoManual = null
                 binding.autoTipoVehiculo.setText("", false)
-
-                // Cargar vehículos del cliente (LiveData)
+                selectedVehiculo = null
+                selectedTipoVehiculoManual = null
+                //CAMBIOS
+                binding.autoVehiculo.setAdapter(null)
+                binding.autoVehiculo.setOnItemClickListener(null)
+                //__________________________________________________
+                // Cargar vehículos del cliente
                 viewModel.getVehiculosByCliente(selectedCliente!!.id)
                     .observe(viewLifecycleOwner) { vehiculos ->
-                        val vehiculosText = vehiculos.map { "${it.tipoVehiculo} (${it.placa})" }
+
+                        val vehiculosText = vehiculos.map { "${it.tipoVehiculo} (${it.placa})" } + "➕ Nuevo vehículo"
                         val vehiculoAdapter = ArrayAdapter(requireContext(), R.layout.list_item_dropdown, vehiculosText)
                         binding.autoVehiculo.setAdapter(vehiculoAdapter)
 
+                        // Si tiene vehículos, mostramos el último
+                        if (vehiculos.isNotEmpty()) {
+                            val vehiculoMasReciente = vehiculos.last()
+                            selectedVehiculo = vehiculoMasReciente
+
+                            binding.autoVehiculo.setText("${vehiculoMasReciente.tipoVehiculo} (${vehiculoMasReciente.placa})", false)
+                            binding.etPlacaManual.setText(vehiculoMasReciente.placa)
+                            binding.autoTipoVehiculo.setText(vehiculoMasReciente.tipoVehiculo, false)
+                            selectedTipoVehiculoManual = vehiculoMasReciente.tipoVehiculo
+                            binding.tilPlacaManual.visibility = View.GONE
+                        } else {
+                            // Cliente sin vehículos → habilitar campo manual
+                            binding.tilPlacaManual.visibility = View.VISIBLE
+                        }
+
+                        // Listener para selección de vehículo o nuevo vehículo
                         binding.autoVehiculo.setOnItemClickListener { _, _, pos, _ ->
-                            selectedVehiculo = vehiculos[pos]
-                            // al seleccionar un vehículo existente se coloca su placa en el campo manual (UX)
-                            binding.etPlacaManual.setText(selectedVehiculo?.placa ?: "")
-                            // usamos el tipo del vehículo seleccionado para el cálculo
-                            selectedTipoVehiculoManual = null
-                            binding.autoTipoVehiculo.setText(selectedVehiculo?.tipoVehiculo ?: "", false)
-                            actualizarPrecio()
+                            if (pos == vehiculos.size) {
+                                // Seleccionó "Nuevo vehículo"
+                                selectedVehiculo = null
+                                binding.etPlacaManual.setText("")
+                                binding.autoTipoVehiculo.setText("", false)
+                                selectedTipoVehiculoManual = null
+                                binding.tilPlacaManual.visibility = View.VISIBLE
+                                Toast.makeText(requireContext(), "Escribe la placa del nuevo vehículo", Toast.LENGTH_SHORT).show()
+                            } else {
+                                // Seleccionó uno existente
+                                selectedVehiculo = vehiculos[pos]
+                                binding.etPlacaManual.setText(selectedVehiculo?.placa ?: "")
+                                binding.autoTipoVehiculo.setText(selectedVehiculo?.tipoVehiculo ?: "", false)
+                                selectedTipoVehiculoManual = selectedVehiculo?.tipoVehiculo
+                                binding.tilPlacaManual.visibility = View.GONE
+                                // recalculamos si ya hay servicio
+                                if (selectedServicio != null) actualizarPrecio()
+                            }
                         }
                     }
             }
-        }
+            //////////////////////NUEVO
+            // 🔹 Detectar escritura manual en el campo de cliente
+            binding.autoCliente.doOnTextChanged { text, _, _, _ ->
+                // Si el texto no coincide con el cliente seleccionado
+                if (selectedCliente != null && text.toString() != selectedCliente?.nombre) {
+                    // Reseteamos todo lo relacionado con cliente anterior
+                    selectedCliente = null
+                    selectedVehiculo = null
+                    selectedTipoVehiculoManual = null
 
-        // 🧽 Servicios
+                    // Limpiamos los dropdowns dependientes
+                    binding.autoVehiculo.setText("", false)
+                    binding.autoTipoVehiculo.setText("", false)
+                    binding.etPlacaManual.setText("")
+
+                    // Mostramos campo de placa manual (modo Walk-In)
+                    binding.tilPlacaManual.visibility = View.VISIBLE
+
+                    // Limpiamos adaptador de vehículos para evitar confusiones
+                    binding.autoVehiculo.setAdapter(null)
+
+                    Log.d("CITA_DEBUG", "Cliente deseleccionado manualmente. Se activó modo Walk-In.")
+                }
+            }
+        }
+        //////////////////////////NUEvO
+
+        // 🧽 SERVICIOS
         viewModel.getServiciosActivos().observe(viewLifecycleOwner) { servicios ->
             val nombres = servicios.map { it.nombre }
             val adapter = ArrayAdapter(requireContext(), R.layout.list_item_dropdown, nombres)
@@ -140,7 +198,7 @@ class NuevaCitaBottomSheet(
             }
         }
 
-        // 👨‍🔧 Empleados
+        // 👨‍🔧 EMPLEADOS
         viewModel.getAllEmpleados().observe(viewLifecycleOwner) { empleados ->
             val nombres = empleados.map { it.nombre }
             val adapter = ArrayAdapter(requireContext(), R.layout.list_item_dropdown, nombres)
@@ -151,7 +209,7 @@ class NuevaCitaBottomSheet(
             }
         }
 
-        // 📋 Estado
+        // 📋 ESTADO
         val estados = listOf("Pendiente", "En proceso", "Completado", "Cancelado")
         val estadoAdapter = ArrayAdapter(requireContext(), R.layout.list_item_dropdown, estados)
         binding.autoEstado.setAdapter(estadoAdapter)
@@ -268,10 +326,13 @@ class NuevaCitaBottomSheet(
             val vehiculo: VehiculoEntity? = when {
                 selectedVehiculo != null -> selectedVehiculo
                 selectedCliente != null && placaManualText != null -> {
-                    // CREAR (o recuperar) vehículo vinculado al cliente — esto persiste en la tabla vehiculos
-                    viewModel.findOrCreateVehiculo(placaManualText, tipoManual ?: "Otro", selectedCliente!!.id)
+                    viewModel.findOrCreateVehiculo(
+                        placaManualText,
+                        tipoManual ?: "Otro",
+                        selectedCliente!!.id
+                    )
                 }
-                else -> null // Walk-In: no creamos vehiculoEntity
+                else -> null // Walk-In
             }
 
             // Validaciones: Walk-In necesita placa y tipo
@@ -285,6 +346,9 @@ class NuevaCitaBottomSheet(
                     return@launch
                 }
             }
+            // 👇 Aquí colocas los logs de depuración
+            Log.d("CITA_DEBUG", "Vehículo seleccionado: ${selectedVehiculo?.placa}, id=${selectedVehiculo?.id}")
+            Log.d("CITA_DEBUG", "Placa manual: ${placaManualText}, tipo manual: ${tipoManual}")
 
             // Construir la cita rellenando campos manuales si aplica
             val cita = CitaEntity(

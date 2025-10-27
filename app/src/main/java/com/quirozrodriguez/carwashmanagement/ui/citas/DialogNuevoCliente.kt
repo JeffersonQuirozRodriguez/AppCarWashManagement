@@ -9,14 +9,18 @@ import androidx.fragment.app.DialogFragment
 import androidx.lifecycle.lifecycleScope
 import com.quirozrodriguez.carwashmanagement.data.local.entities.ClienteEntity
 import com.quirozrodriguez.carwashmanagement.databinding.DialogNuevoClienteBinding
+import com.quirozrodriguez.carwashmanagement.ui.clientes.ClientesViewModel
 import kotlinx.coroutines.launch
+
+
 
 /**
  * Diálogo tradicional para registrar un nuevo cliente.
  * Recibe un callback onClienteCreado para devolver el resultado al BottomSheet.
  */
 class DialogNuevoCliente(
-    private val viewModel: CitasViewModel,
+    private val citasViewModel: CitasViewModel? = null,
+    private val clientesViewModel: ClientesViewModel? = null,
     private val onClienteCreado: (ClienteEntity) -> Unit
 ) : DialogFragment() {
 
@@ -47,28 +51,33 @@ class DialogNuevoCliente(
             val correo = binding.etCorreoCliente.text?.toString()?.trim()
             val direccion = binding.etDireccionCliente.text?.toString()?.trim()
 
-            // Validación mínima
             if (nombre.isNullOrBlank()) {
                 Toast.makeText(requireContext(), "Ingresa el nombre del cliente", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
-            // Crear entidad ClienteEntity
             val nuevoCliente = ClienteEntity(
                 nombre = nombre,
                 telefono = telefono,
-                fechaUltimoServicio = null // se actualizará automáticamente más adelante
+                fechaUltimoServicio = null,
+                email = correo,       // opcional
+                direccion =direccion // opcional
             )
 
             lifecycleScope.launch {
                 try {
-                    val id = viewModel.addCliente(nuevoCliente)
-                    val clienteConId = nuevoCliente.copy(id = id.toInt())
+                    // Si se llamó desde Citas o desde Clientes, usa el ViewModel correcto
+                    val id = when {
+                        citasViewModel != null -> citasViewModel.addCliente(nuevoCliente)
+                        clientesViewModel != null -> clientesViewModel.addCliente(nuevoCliente)
+                        else -> throw Exception("ViewModel no disponible")
+                    }
 
+                    val clienteConId = nuevoCliente.copy(id = id.toInt())  // ✅ CORREGIDO
                     Toast.makeText(requireContext(), "Cliente agregado correctamente", Toast.LENGTH_SHORT).show()
-
-                    onClienteCreado(clienteConId) // <-- pasa el cliente con ID real
+                    onClienteCreado(clienteConId)
                     dismiss()
+
                 } catch (e: Exception) {
                     e.printStackTrace()
                     Toast.makeText(requireContext(), "Error al guardar cliente", Toast.LENGTH_SHORT).show()

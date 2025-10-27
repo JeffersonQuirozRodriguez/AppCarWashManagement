@@ -44,9 +44,9 @@ class UserRepository(
     suspend fun getCurrentUserLocal() = userDao.getUser()
 
     suspend fun logout() {
-        autService.logout()
-
-        }
+        autService.logout()   // 🔹 Cierra sesión en Firebase
+        userDao.clearUser()   // 🔹 Limpia el usuario guardado localmente en Room
+    }
 
 
 }

@@ -4,6 +4,7 @@ import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import android.content.Context
+import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 import com.quirozrodriguez.carwashmanagement.data.local.dao.CitaDAO
 import com.quirozrodriguez.carwashmanagement.data.local.dao.ClienteDAO
@@ -36,7 +37,7 @@ import kotlinx.coroutines.launch
         ServicioPrecioEntity::class,
         CitaEntity::class
     ],
-    version = 3,
+    version = 4,
     exportSchema = false
 )
 abstract class CarwashDatabase: RoomDatabase() {
@@ -54,7 +55,14 @@ abstract class CarwashDatabase: RoomDatabase() {
     companion object {
         @Volatile
         private var INSTANCE: CarwashDatabase? = null
-
+        // ✅ Aquí defines la migración
+        private val MIGRATION_3_4 = object : Migration(3, 4) {
+            override fun migrate(database: SupportSQLiteDatabase) {
+                // Agregar nuevas columnas a la tabla clientes
+                database.execSQL("ALTER TABLE clientes ADD COLUMN email TEXT")
+                database.execSQL("ALTER TABLE clientes ADD COLUMN direccion TEXT")
+            }
+        }
         fun getInstance(context: Context): CarwashDatabase {
             return INSTANCE ?: synchronized(this) {
                 val instance = Room.databaseBuilder(
@@ -62,11 +70,10 @@ abstract class CarwashDatabase: RoomDatabase() {
                     CarwashDatabase::class.java,
                     "carwash_db"
                 )
-                    .fallbackToDestructiveMigration()
+                    .addMigrations(MIGRATION_3_4) // solo migraciones seguras
                     .addCallback(object : RoomDatabase.Callback() {
                         override fun onCreate(db: SupportSQLiteDatabase) {
                             super.onCreate(db)
-                            // Esto SÍ se ejecuta cuando la BD ya está creada
                             CoroutineScope(Dispatchers.IO).launch {
                                 INSTANCE?.let { prepopulateDatabase(it) }
                             }
@@ -77,6 +84,7 @@ abstract class CarwashDatabase: RoomDatabase() {
                 instance
             }
         }
+
 
 
 

@@ -10,4 +10,15 @@
     <string name="unknown_client">Cliente desconocido</string>
     <string name="tipo_desconocido">Desconocido</string>
     <string name="sin_servicio">Servicio</string>
+
+
+
+    <string name="sin_descripcion">Sin descripción</string>
+    <string name="servicio_duracion_format">Duración: %1$d min</string>
+    <string name="servicio_precio_desde_format">Desde: %1$s</string>
+    <string name="servicio_precio_sin_registro">Sin precios</string>
+    <string name="servicio_estado_activo">Activo</string>
+    <string name="servicio_estado_inactivo">Inactivo</string>
+    <string name="eliminar_servicio">Eliminar servicio</string>
+    <string name="restaurar_servicio">Restaurar servicio</string>
 </resources>

@@ -1,24 +1,25 @@
 package com.quirozrodriguez.carwashmanagement.ui.inicio
 
+
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.asLiveData
-import androidx.lifecycle.map
 import com.quirozrodriguez.carwashmanagement.data.repository.CitaRepository
+
 
 class InicioViewModel(private val citaRepository: CitaRepository) : ViewModel() {
 
-    // Declarar tipo explícito
-    val citas = citaRepository.getAllCitas().asLiveData()
-    // Transformaciones
-    val totalLavados = citas.map { it.size }
+    // 🔹 Observa métricas del panel en tiempo real
+    val totalLavados = citaRepository.getTotalCitas().asLiveData()
+    val lavadosHoy = citaRepository.getCitasHoy(getFechaHoy()).asLiveData()
+    val lavadosCompletados = citaRepository.getTotalCompletadas().asLiveData()
+    val lavadosPendientes = citaRepository.getTotalPendientes().asLiveData()
+    val ingresosTotales = citaRepository.getTotalIngresos().asLiveData()
 
-    val lavadosPendientes = citas.map { lista ->
-        lista.count { it.estado == "Pendiente" }
-    }
-
-    val lavadosCompletados = citas.map { lista ->
-        lista.count { it.estado == "Completado" }
+    // 🔹 Función utilitaria para la fecha de hoy (formato YYYY-MM-DD)
+    private fun getFechaHoy(): String {
+        val today = java.time.LocalDate.now()
+        return today.toString()
     }
 }
 

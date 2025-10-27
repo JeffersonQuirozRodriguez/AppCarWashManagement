@@ -46,4 +46,24 @@ interface CitaDAO {
 
     @Delete
     suspend fun deleteCita(cita: CitaEntity)
+
+    // 🔹 Total de citas completadas
+    @Query("SELECT COUNT(*) FROM citas WHERE estado = 'Completado'")
+    fun getTotalCompletadas(): Flow<Int>
+
+    // 🔹 Total de citas pendientes
+    @Query("SELECT COUNT(*) FROM citas WHERE estado = 'Pendiente'")
+    fun getTotalPendientes(): Flow<Int>
+
+    // 🔹 Total de ingresos acumulados
+    @Query("SELECT SUM(precioAplicado) FROM citas WHERE estado = 'Completado'")
+    fun getTotalIngresos(): Flow<Double?>
+
+    // 🔹 Total de citas realizadas hoy
+    @Query("SELECT COUNT(*) FROM citas WHERE fecha = :hoy")
+    fun getCitasHoy(hoy: String): Flow<Int>
+
+    // 🔹 Total de citas realizadas (todas)
+    @Query("SELECT COUNT(*) FROM citas")
+    fun getTotalCitas(): Flow<Int>
 }

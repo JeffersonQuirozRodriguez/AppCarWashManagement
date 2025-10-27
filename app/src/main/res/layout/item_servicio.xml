@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/cardServicio"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginVertical="8dp"
+    android:layout_marginHorizontal="12dp"
+    app:cardCornerRadius="14dp"
+    app:cardElevation="8dp"
+    app:strokeWidth="1dp"
+    app:strokeColor="@color/gray_light"
+    android:padding="12dp"
+    android:backgroundTint="@color/white">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="12dp">
+
+        <!-- 🧾 Icono -->
+        <ImageView
+            android:id="@+id/ivIconoServicio"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:src="@drawable/ic_clean_car"
+            android:contentDescription="Icono del servicio"
+            android:padding="8dp"
+            android:background="@drawable/bg_avatar_circle"
+            app:tint="@color/teal_700"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- 🔤 Nombre -->
+        <TextView
+            android:id="@+id/tvNombreServicio"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Lavado exterior"
+            android:textStyle="bold"
+            android:textColor="@color/gray_dark"
+            android:textSize="16sp"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:layout_marginStart="12dp"
+            app:layout_constraintStart_toEndOf="@id/ivIconoServicio"
+            app:layout_constraintTop_toTopOf="@id/ivIconoServicio"
+            app:layout_constraintEnd_toStartOf="@id/tvEstadoServicio" />
+
+        <!-- 🏷️ Estado -->
+        <TextView
+            android:id="@+id/tvEstadoServicio"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Activo"
+            android:textStyle="bold"
+            android:textSize="12sp"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="4dp"
+            android:background="@drawable/bg_status_active"
+            app:layout_constraintTop_toTopOf="@id/tvNombreServicio"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <!-- ⏱️ Duración -->
+        <TextView
+            android:id="@+id/tvDuracionServicio"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Duración: 30 min"
+            android:textColor="@color/gray_dark"
+            android:textSize="14sp"
+            android:layout_marginTop="4dp"
+            app:layout_constraintTop_toBottomOf="@id/tvNombreServicio"
+            app:layout_constraintStart_toStartOf="@id/tvNombreServicio"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <!-- 💰 Precio base -->
+        <TextView
+            android:id="@+id/tvPrecioServicio"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Desde: S/ 20.00"
+            android:textStyle="bold"
+            android:textColor="@color/teal_700"
+            android:textSize="15sp"
+            android:layout_marginTop="4dp"
+            app:layout_constraintTop_toBottomOf="@id/tvDuracionServicio"
+            app:layout_constraintStart_toStartOf="@id/tvDuracionServicio"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <!-- 📄 Descripción -->
+        <TextView
+            android:id="@+id/tvDescripcionServicio"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Incluye lavado exterior e interior del vehículo."
+            android:textColor="@color/gray_dark"
+            android:textSize="14sp"
+            android:layout_marginTop="4dp"
+            android:maxLines="2"
+            android:ellipsize="end"
+            app:layout_constraintTop_toBottomOf="@id/tvPrecioServicio"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <!-- ⚙️ Botones -->
+        <LinearLayout
+            android:id="@+id/llAccionesServicio"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="12dp"
+            app:layout_constraintTop_toBottomOf="@id/tvDescripcionServicio"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <ImageButton
+                android:id="@+id/btnEditarServicio"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_edit"
+                android:contentDescription="Editar servicio"
+                app:tint="@color/gray_dark"
+                android:padding="8dp"
+                android:layout_marginEnd="8dp" />
+
+            <ImageButton
+                android:id="@+id/btnVerPreciosServicio"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_circle_button"
+                android:src="@drawable/ic_money"
+                android:contentDescription="Ver precios"
+                app:tint="@color/white"
+                android:padding="8dp"
+                android:layout_marginEnd="8dp" />
+
+            <ImageButton
+                android:id="@+id/btnEliminarServicio"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_delete"
+                android:contentDescription="Eliminar o restaurar servicio"
+                app:tint="@color/red_medium"
+                android:padding="8dp" />
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</com.google.android.material.card.MaterialCardView>

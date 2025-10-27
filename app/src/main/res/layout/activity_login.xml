@@ -48,7 +48,7 @@
 
             <!-- Email -->
             <EditText
-                android:id="@+id/etEmailLogin"
+                android:id="@+id/etEmail"
                 android:layout_width="match_parent"
                 android:layout_height="55dp"
                 android:hint="Email"
@@ -62,7 +62,7 @@
 
             <!-- Contraseña -->
             <EditText
-                android:id="@+id/etPasswordLogin"
+                android:id="@+id/etPassword"
                 android:layout_width="match_parent"
                 android:layout_height="55dp"
                 android:hint="Contraseña"
@@ -83,6 +83,12 @@
                 android:textStyle="bold"
                 android:backgroundTint="#007BFF"
                 android:textColor="@android:color/white"/>
+            <ProgressBar
+                android:id="@+id/progress"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:visibility="gone"
+                android:layout_marginTop="12dp"/>
         </LinearLayout>
     </androidx.cardview.widget.CardView>
 

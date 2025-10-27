@@ -9,7 +9,9 @@ data class ClienteEntity(
     val id: Int = 0,
     val nombre: String?,
     val telefono: String?,
-    val fechaUltimoServicio: String? = null
+    val fechaUltimoServicio: String? = null,
+    val email: String? = null,       // nuevo campo opcional
+    val direccion: String? = null    // nuevo campo opcional
 )
 //al registrar una cita o atención rápida, se vincula el cliente por clienteId.
 //También permite mostrar “clientes frecuentes”.

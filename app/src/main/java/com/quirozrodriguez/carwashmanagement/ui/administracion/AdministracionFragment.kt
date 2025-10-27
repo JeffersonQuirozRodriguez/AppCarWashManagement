@@ -28,6 +28,9 @@ class AdministracionFragment : Fragment() {
         binding.btnEmpleados.setOnClickListener {
             findNavController().navigate(R.id.empleadosFragment)
         }
+        binding.btnPerfil.setOnClickListener {
+            findNavController().navigate(R.id.perfilFragment)
+        }
     }
 
     override fun onDestroyView() {

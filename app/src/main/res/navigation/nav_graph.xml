@@ -39,6 +39,9 @@
         <action
             android:id="@+id/action_to_empleadosFragment"
             app:destination="@id/empleadosFragment" />
+        <action
+            android:id="@+id/action_to_perfilFragment"
+            app:destination="@id/perfilFragment" />
     </fragment>
 
     <!-- Subfragments -->
@@ -59,4 +62,9 @@
         android:name="com.quirozrodriguez.carwashmanagement.ui.empleados.EmpleadosFragment"
         android:label="Empleados"
         tools:layout="@layout/fragment_empleados" />
+    <fragment
+        android:id="@+id/perfilFragment"
+        android:name="com.quirozrodriguez.carwashmanagement.ui.perfil.PerfilFragment"
+        android:label="Perfil"
+        tools:layout="@layout/fragment_perfil" />
 </navigation>
