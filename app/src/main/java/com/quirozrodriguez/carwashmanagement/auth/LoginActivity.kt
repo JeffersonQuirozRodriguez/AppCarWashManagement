@@ -13,6 +13,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.ViewModelProvider
 import com.quirozrodriguez.carwashmanagement.CarwashApp
 import com.quirozrodriguez.carwashmanagement.R
+import com.quirozrodriguez.carwashmanagement.auth.RegisterActivity
 import com.quirozrodriguez.carwashmanagement.databinding.ActivityLoginBinding
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
@@ -80,7 +81,10 @@ class LoginActivity : AppCompatActivity() {
         }
 
         binding.tvCreateAccount.setOnClickListener {
-            
+            val intent = Intent(this, RegisterActivity::class.java)
+            startActivity(intent)
+            // Opcionalmente cerrar LoginActivity para que no vuelva atrás con “atrás”
+            // finish()
         }
     }
 
