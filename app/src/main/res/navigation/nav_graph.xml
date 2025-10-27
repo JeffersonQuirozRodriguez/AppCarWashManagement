@@ -8,7 +8,20 @@
         android:id="@+id/inicioFragment"
         android:name="com.quirozrodriguez.carwashmanagement.ui.inicio.InicioFragment"
         android:label="Inicio"
-        tools:layout="@layout/fragment_inicio" />
+        tools:layout="@layout/fragment_inicio">
+
+        <action
+            android:id="@+id/action_inicioFragment_to_citasFragment"
+            app:destination="@id/citasFragment" />
+
+        <action
+            android:id="@+id/action_inicioFragment_to_inventarioFragment"
+            app:destination="@id/inventarioFragment" />
+
+        <action
+            android:id="@+id/action_inicioFragment_to_empleadosFragment"
+            app:destination="@id/empleadosFragment" />
+    </fragment>
 
     <fragment
         android:id="@+id/citasFragment"

@@ -6,6 +6,9 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
+import androidx.navigation.fragment.findNavController
+import com.google.android.material.bottomnavigation.BottomNavigationView
+import com.google.android.material.button.MaterialButton
 import com.quirozrodriguez.carwashmanagement.CarwashApp
 import com.quirozrodriguez.carwashmanagement.R
 
@@ -26,12 +29,20 @@ class InicioFragment : Fragment() {
         viewModel = ViewModelProvider(this, InicioViewModelFactory(citaRepo))
             .get(InicioViewModel::class.java)
 
-        // Observamos todos los datos
+        // Observamos los datos
         viewModel.totalLavados.observe(viewLifecycleOwner) { updateUI() }
         viewModel.lavadosHoy.observe(viewLifecycleOwner) { updateUI() }
         viewModel.lavadosCompletados.observe(viewLifecycleOwner) { updateUI() }
         viewModel.lavadosPendientes.observe(viewLifecycleOwner) { updateUI() }
         viewModel.ingresosTotales.observe(viewLifecycleOwner) { updateUI() }
+
+        // 🔹 Configura botones
+        view.findViewById<MaterialButton>(R.id.btnNuevaCita).setOnClickListener {
+            val bottomNav = requireActivity().findViewById<BottomNavigationView>(R.id.bottomNavigationView)
+            bottomNav.selectedItemId = R.id.citasFragment
+        }
+
+
 
         return view
     }
