@@ -6,23 +6,28 @@ import com.quirozrodriguez.carwashmanagement.data.local.CarwashDatabase
 
 // 🔹 Servicios remotos (Firebase)
 import com.quirozrodriguez.carwashmanagement.data.remote.FirebaseAuthService
+import com.quirozrodriguez.carwashmanagement.data.remote.FirebaseCategoriaService
 import com.quirozrodriguez.carwashmanagement.data.remote.FirebaseCitaService
 import com.quirozrodriguez.carwashmanagement.data.remote.FirebaseClienteService
 import com.quirozrodriguez.carwashmanagement.data.remote.FirebaseEmpleadoService
+import com.quirozrodriguez.carwashmanagement.data.remote.FirebaseInsumoService
 import com.quirozrodriguez.carwashmanagement.data.remote.FirebaseProductoService
 import com.quirozrodriguez.carwashmanagement.data.remote.FirebaseServicioService
 import com.quirozrodriguez.carwashmanagement.data.remote.FirebaseUserService
 import com.quirozrodriguez.carwashmanagement.data.remote.FirebaseVehiculoService
 
+
 // 🔹 Repositorios
 import com.quirozrodriguez.carwashmanagement.data.repository.CitaRepository
 import com.quirozrodriguez.carwashmanagement.data.repository.ClienteRepository
 import com.quirozrodriguez.carwashmanagement.data.repository.EmpleadoRepository
+import com.quirozrodriguez.carwashmanagement.data.repository.InsumoRepository
 import com.quirozrodriguez.carwashmanagement.data.repository.ProductoRepository
 import com.quirozrodriguez.carwashmanagement.data.repository.ServicioRepository
 import com.quirozrodriguez.carwashmanagement.data.repository.ServicioPrecioRepository
 import com.quirozrodriguez.carwashmanagement.data.repository.UserRepository
 import com.quirozrodriguez.carwashmanagement.data.repository.VehiculoRepository
+import com.quirozrodriguez.carwashmanagement.data.repository.CategoriaRepository
 class AppContainer(context: Context) {
 
     // Base de datos local
@@ -41,6 +46,9 @@ class AppContainer(context: Context) {
     private val firebaseServicioService = FirebaseServicioService(firestore)
     private val firebaseVehiculoService = FirebaseVehiculoService(firestore)
 
+    // 🔹 NUEVOS servicios remotos
+    private val firebaseInsumoService = FirebaseInsumoService(firestore)
+    private val firebaseCategoriaService = FirebaseCategoriaService(firestore)
 
     // 🧩 Repositorios
     val userRepository = UserRepository(
@@ -81,5 +89,16 @@ class AppContainer(context: Context) {
     val vehiculoRepository: VehiculoRepository = VehiculoRepository(
         database.vehiculoDao(),
         firebaseVehiculoService
+    )
+
+    // 🧾 Nuevos repositorios agregados ✅
+    val insumoRepository = InsumoRepository(
+        database.insumoDao(),
+        firebaseInsumoService
+    )
+
+    val categoriaRepository = CategoriaRepository(
+        database.categoriaDao(),
+        firebaseCategoriaService
     )
 }

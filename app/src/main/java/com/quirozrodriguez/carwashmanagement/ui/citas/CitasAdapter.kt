@@ -4,8 +4,8 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
-import com.quirozrodriguez.carwashmanagement.data.local.entities.CitaConCliente
-import com.quirozrodriguez.carwashmanagement.data.local.entities.CitaConDetalles
+import com.quirozrodriguez.carwashmanagement.data.local.relations.CitaConCliente
+import com.quirozrodriguez.carwashmanagement.data.local.relations.CitaConDetalles
 import com.quirozrodriguez.carwashmanagement.data.local.entities.CitaEntity
 import com.quirozrodriguez.carwashmanagement.databinding.ItemCitaBinding
 

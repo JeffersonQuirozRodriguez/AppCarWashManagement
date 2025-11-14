@@ -2,6 +2,7 @@ package com.quirozrodriguez.carwashmanagement.ui.citas
 
 import androidx.lifecycle.*
 import com.quirozrodriguez.carwashmanagement.data.local.entities.*
+import com.quirozrodriguez.carwashmanagement.data.local.relations.CitaConDetalles
 import com.quirozrodriguez.carwashmanagement.data.repository.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch

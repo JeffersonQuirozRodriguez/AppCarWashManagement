@@ -89,7 +89,7 @@ class ProductoLocalDBTest {
         //Eliminar el producto
         productoDao.deleteProducto(producto)
         //Verificar que el producto no esté en la base de datos
-        val productos = productoDao.getAllProducto().first()
+        val productos = productoDao.getAllProductos().first()
         assertTrue { productos.none { it.id == 3 } }
     }
 }

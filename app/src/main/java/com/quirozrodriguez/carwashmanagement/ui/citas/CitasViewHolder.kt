@@ -2,8 +2,8 @@ package com.quirozrodriguez.carwashmanagement.ui.citas
 
 import androidx.recyclerview.widget.RecyclerView
 import com.quirozrodriguez.carwashmanagement.R
-import com.quirozrodriguez.carwashmanagement.data.local.entities.CitaConDetalles
-import com.quirozrodriguez.carwashmanagement.data.local.entities.CitaConVehiculoYCliente
+import com.quirozrodriguez.carwashmanagement.data.local.relations.CitaConDetalles
+import com.quirozrodriguez.carwashmanagement.data.local.relations.CitaConVehiculoYCliente
 import com.quirozrodriguez.carwashmanagement.databinding.ItemCitaBinding
 import java.text.NumberFormat
 import java.text.SimpleDateFormat

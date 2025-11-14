@@ -12,7 +12,7 @@ class ProductoRepository(
     private val firebaseService: FirebaseProductoService
 ) {
     fun getAllProductos(): Flow<List<ProductoEntity>> {
-        return productoDao.getAllProducto()
+        return productoDao.getAllProductos()
     }
 
     suspend fun addProducto(producto: ProductoEntity) {

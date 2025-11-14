@@ -2,16 +2,18 @@ package com.quirozrodriguez.carwashmanagement.data.repository
 
 import com.quirozrodriguez.carwashmanagement.data.local.dao.UserDAO
 import com.quirozrodriguez.carwashmanagement.data.local.entities.UserEntity
+import com.quirozrodriguez.carwashmanagement.data.local.enumclass.RolUsuario
 import com.quirozrodriguez.carwashmanagement.data.remote.FirebaseAuthService
 import com.quirozrodriguez.carwashmanagement.data.remote.FirebaseUserService
 
 class UserRepository(
     private val userDao: UserDAO,
-    private val autService: FirebaseAuthService,
+    private val authService: FirebaseAuthService,
     private val userService: FirebaseUserService
+
     ) {
     suspend fun registerUser(nombre: String, email: String, password: String): Boolean {
-        val user = autService.registerUser(email, password)
+        val user = authService.registerUser(email, password)
         user?.let {
             val data = mapOf(
                 "uid" to it.uid,
@@ -20,20 +22,21 @@ class UserRepository(
                 "rol" to "Administrador"
             )
             userService.saveUserData(it.uid, data)
-            userDao.insertUser(UserEntity(nombre = nombre, email = email, password = password))
+            userDao.insertUser(UserEntity(nombre = nombre, email = email, password = password, rol = RolUsuario.ADMINISTRADOR))
             return true
         }
         return false
     }
     suspend fun loginUser(email: String, password: String): Boolean {
-        val user = autService.loginUser(email, password)
+        val user = authService.loginUser(email, password)
         user?.let {
             val info = userService.getUserData(it.uid)
             userDao.insertUser(
                 UserEntity(
                     nombre = info?.get("nombre") as? String ?: "Admin",
                     email = email,
-                    password = password
+                    password = password,
+                    rol = RolUsuario.valueOf((info?.get("rol") as? String)?.uppercase() ?: "ADMINISTRADOR")
                 )
             )
             return true
@@ -44,7 +47,7 @@ class UserRepository(
     suspend fun getCurrentUserLocal() = userDao.getUser()
 
     suspend fun logout() {
-        autService.logout()   // 🔹 Cierra sesión en Firebase
+        authService.logout()   // 🔹 Cierra sesión en Firebase
         userDao.clearUser()   // 🔹 Limpia el usuario guardado localmente en Room
     }
 

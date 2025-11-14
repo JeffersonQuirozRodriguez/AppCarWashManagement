@@ -1,9 +1,9 @@
 package com.quirozrodriguez.carwashmanagement.data.repository
 
 import com.quirozrodriguez.carwashmanagement.data.local.dao.CitaDAO
-import com.quirozrodriguez.carwashmanagement.data.local.entities.CitaConCliente
-import com.quirozrodriguez.carwashmanagement.data.local.entities.CitaConDetalles
-import com.quirozrodriguez.carwashmanagement.data.local.entities.CitaConVehiculoYCliente
+import com.quirozrodriguez.carwashmanagement.data.local.relations.CitaConCliente
+import com.quirozrodriguez.carwashmanagement.data.local.relations.CitaConDetalles
+import com.quirozrodriguez.carwashmanagement.data.local.relations.CitaConVehiculoYCliente
 import com.quirozrodriguez.carwashmanagement.data.local.entities.CitaEntity
 import com.quirozrodriguez.carwashmanagement.data.remote.FirebaseCitaService
 import kotlinx.coroutines.Dispatchers

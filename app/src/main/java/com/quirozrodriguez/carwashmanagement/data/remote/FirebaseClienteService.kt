@@ -7,34 +7,35 @@ import kotlinx.coroutines.tasks.await
 class FirebaseClienteService(
     private val db: FirebaseFirestore = FirebaseFirestore.getInstance()
 ) {
-    private val clientesRef = db.collection("clientes")
+    fun clientesRef(groupId: String) =
+        db.collection("groups").document(groupId).collection("clientes")
 
     // CREATE / UPDATE
     suspend fun uploadCliente(cliente: ClienteEntity) {
-        try {
-            val docRef = if (cliente.id != 0) cliente.id.toString() else clientesRef.document().id
-            clientesRef.document(docRef).set(cliente).await()
-        } catch (e: Exception) {
-            e.printStackTrace()
-            throw e
-        }
+        val groupId = cliente.groupId
+        val docId = cliente.idFirebase ?: cliente.id.toString()
+
+        clientesRef(groupId)
+            .document(docId)
+            .set(cliente.copy(idFirebase = docId))
+            .await()
     }
 
     // READ
-    suspend fun getAllClientes(): List<ClienteEntity> {
-        return try {
-            val snapshot = clientesRef.get().await()
-            snapshot.toObjects(ClienteEntity::class.java)
-        } catch (e: Exception) {
-            e.printStackTrace()
-            emptyList()
-        }
+    suspend fun getAllClientes(groupId: String): List<ClienteEntity> {
+        return clientesRef(groupId)
+            .get()
+            .await()
+            .toObjects(ClienteEntity::class.java)
     }
 
     // DELETE
-    suspend fun deleteCliente(id: Int) {
+    suspend fun deleteCliente(id: Int, groupId: String) {
         try {
-            clientesRef.document(id.toString()).delete().await()
+        clientesRef(groupId)
+            .document(id.toString())
+            .delete()
+            .await()
         } catch (e: Exception) {
             e.printStackTrace()
             throw e

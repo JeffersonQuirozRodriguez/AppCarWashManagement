@@ -13,7 +13,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.quirozrodriguez.carwashmanagement.R
-import com.quirozrodriguez.carwashmanagement.data.local.entities.CitaConDetalles
+import com.quirozrodriguez.carwashmanagement.data.local.relations.CitaConDetalles
 import com.quirozrodriguez.carwashmanagement.data.local.entities.CitaEntity
 
 import com.quirozrodriguez.carwashmanagement.databinding.FragmentCitasBinding

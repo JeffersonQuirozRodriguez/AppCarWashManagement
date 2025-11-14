@@ -63,6 +63,7 @@ dependencies {
     implementation("androidx.room:room-ktx:2.6.1")
     implementation(libs.core.ktx)
     implementation(libs.androidx.junit.ktx)
+    implementation(libs.firebase.perf.ktx)
     kapt("androidx.room:room-compiler:2.6.1")
 
     // --- Firebase (Auth + Firestore) ---
